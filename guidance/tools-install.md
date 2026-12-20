@@ -1,4 +1,4 @@
-# Installing Slint CLI tools
+# Slint CLI tools
 
 Slint releases ship two CLI binaries:
 
@@ -7,41 +7,12 @@ Slint releases ship two CLI binaries:
 - `slint-viewer` — render a `.slint` file standalone (live preview with
   hot-reload, or headless screenshot with `--screenshot`).
 
-The Claude Code plugin uses `slint-lsp` and provides `check_slint` for compiler diagnostics and screenshots.
-Install the CLI tools you use on `PATH`.
+The Claude Code plugin uses `slint-lsp` when it is on `PATH`, and provides `check_slint` for compiler diagnostics and screenshots without either tool.
 
-## Prebuilt binaries (preferred)
-
-Download `https://github.com/slint-ui/slint/releases/latest/download/slint-<tool>-<suffix>`,
-where `<tool>` is `lsp` or `viewer` (pin a version with `…/releases/download/v<version>/…`).
-`<suffix>` and the archive layout:
-
-- `x86_64-unknown-linux-gnu.tar.gz`, `universal-apple-darwin.tar.gz` (macOS): binary in `slint-<tool>/`
-- `aarch64-unknown-linux-gnu.tar.gz`, `armv7-unknown-linux-gnueabihf.tar.gz`: binary in `slint-<tool>-<suffix without .tar.gz>/`
-- `x86_64-pc-windows-msvc.zip`, `aarch64-pc-windows-msvc.zip`: `.exe` at the top level
-
-```sh
-curl -fsSL https://github.com/slint-ui/slint/releases/latest/download/slint-viewer-x86_64-unknown-linux-gnu.tar.gz | tar xz
-install slint-viewer/slint-viewer ~/.local/bin/
-```
+Don't download, build, or install these tools yourself.
+When a task needs a tool that isn't on `PATH`, tell the user and point them to the
+[plugin README](https://github.com/slint-ui/ai-plugins/blob/claude-directory/README.md#optional-slint-cli-tools),
+which pins the version and lists the SHA-256 of each download.
 
 The prebuilt `slint-viewer` includes the `mcp` feature.
-
-On Debian/Ubuntu, install the runtime dependencies:
-
-```sh
-sudo apt install -y libx11-xcb1 libxkbcommon0 libinput10 libgbm1
-```
-
-## cargo install (requires Rust)
-
-```sh
-cargo install --locked slint-lsp
-cargo install --locked slint-viewer --features mcp
-```
-
-Cargo places binaries in `$HOME/.cargo/bin`, which is on `PATH` when Rust was
-installed via `rustup`. For builds against unreleased `master`, add
-`--git https://github.com/slint-ui/slint`.
-`--features mcp` `(1.18+)` gives MCP access to a running `.slint` file (see [debugging-and-mcp.md](reference/debugging-and-mcp.md));
-drop it if you don't need that.
+Built with Cargo, it needs `--features mcp` `(1.18+)` for MCP access to a running `.slint` file (see [debugging-and-mcp.md](reference/debugging-and-mcp.md)).

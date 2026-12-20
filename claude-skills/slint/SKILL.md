@@ -82,4 +82,4 @@ Read the matching reference before working in that area.
 | [debugging-and-mcp.md](../../guidance/reference/debugging-and-mcp.md#mcp-server-for-ai-assisted-debugging) | Debugging or interacting with the running app through its embedded MCP server. |
 | [licensing.md](../../guidance/reference/licensing.md) | The user asks about the license, or builds a closed-source app. |
 | [web-embedding.md](../../guidance/reference/web-embedding.md) | Showing a live `.slint` preview in a web page, HTML report, or docs. |
-| [tools-install.md](../../guidance/tools-install.md) | Installing `slint-lsp`. |
+| [tools-install.md](../../guidance/tools-install.md) | `slint-lsp` or `slint-viewer` isn't installed. |

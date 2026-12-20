@@ -21,6 +21,6 @@ latest wheel on PyPI before pinning a Slint version.
 
 Use `check_slint` for compiler diagnostics and a first-frame PNG when it is available.
 Otherwise, run `slint-viewer ui/main.slint` to preview the file with hot reload.
-See [tools-install.md](tools-install.md) for installation.
+If it isn't installed, see [tools-install.md](tools-install.md).
 
 See [interop.md](reference/interop.md) for connecting business logic.
