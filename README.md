@@ -25,29 +25,18 @@ The plugin doesn't download or install any programs. Two optional Slint tools
 add to what it can do when you install them yourself on your `PATH`:
 
 - `slint-lsp`, the Slint language server. The plugin configures Claude Code to
-  use it for diagnostics, hover, and go-to-definition in `.slint` files.
+  use it for diagnostics, hover, and go-to-definition in `.slint` files. See
+  [installing `slint-lsp`](https://releases.slint.dev/1.19.1/docs/slint/guide/tooling/manual-setup/#slint-lsp).
 - `slint-viewer`, which shows a `.slint` file in a window and reloads it on
-  change. Its MCP server lets Claude inspect and drive the running UI.
+  change. Its MCP server lets Claude inspect and drive the running UI. See
+  [installing `slint-viewer`](https://releases.slint.dev/1.19.1/docs/slint/guide/tooling/slint-viewer/).
+  The prebuilt binaries include the MCP server; a build from source needs the
+  `mcp` feature.
 
-These steps install version 1.19.1, the Slint release this plugin is built
-from.
-
-### With Cargo
-
-```sh
-cargo install --locked slint-lsp@1.19.1
-cargo install --locked slint-viewer@1.19.1 --features mcp
-```
-
-Cargo checks each downloaded crate against its checksum in the crates.io
-index.
-
-### Prebuilt binaries
-
-Download the archive for your platform from the
+Install version 1.19.1, the Slint release this plugin is built from. If you
+download a prebuilt binary from the
 [v1.19.1 release](https://github.com/slint-ui/slint/releases/tag/v1.19.1),
-check that its SHA-256 matches the table, and copy the binary to a directory on
-your `PATH`. The prebuilt `slint-viewer` includes the MCP server.
+check that the SHA-256 of the archive matches:
 
 | Archive | SHA-256 |
 | --- | --- |
@@ -63,26 +52,6 @@ your `PATH`. The prebuilt `slint-viewer` includes the MCP server.
 | `slint-viewer-armv7-unknown-linux-gnueabihf.tar.gz` | `0b4d2915c6d1c045fee7de27cddec84bf26aa538a3be5c0d935e7f756b8047df` |
 | `slint-viewer-x86_64-pc-windows-msvc.zip` | `3963bb1346c4717c5f77b2b23179691428534f281ccb0eae1446c7fdcd6f44ac` |
 | `slint-viewer-aarch64-pc-windows-msvc.zip` | `c771d912d533b7bb5c29ffe7640e8de767b2e2736c691bc1d5d9c9ba844ef572` |
-
-For example, to install `slint-lsp` on macOS:
-
-```sh
-curl -fsSLO https://github.com/slint-ui/slint/releases/download/v1.19.1/slint-lsp-universal-apple-darwin.tar.gz
-echo "4cb613b99d38ed76346a440530dd793128229cab911b1338ac08f4763b79b2c2  slint-lsp-universal-apple-darwin.tar.gz" | shasum -a 256 -c
-tar xzf slint-lsp-universal-apple-darwin.tar.gz
-install slint-lsp/slint-lsp ~/.local/bin/
-```
-
-The macOS and x86_64 Linux archives hold the binary in `slint-lsp/` or
-`slint-viewer/`. The other Linux archives hold it in a folder named after the
-archive, such as `slint-lsp-aarch64-unknown-linux-gnu/`. The Windows archives
-hold the `.exe` at the top level.
-
-On Debian and Ubuntu, the prebuilt `slint-viewer` also needs these libraries:
-
-```sh
-sudo apt install libx11-xcb1 libxkbcommon0 libinput10 libgbm1
-```
 
 ## What's inside
 

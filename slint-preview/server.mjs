@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Copyright © SixtyFPS GmbH <info@slint.dev>
 // SPDX-License-Identifier: GPL-3.0-only OR LicenseRef-Slint-Royalty-free-2.0 OR LicenseRef-Slint-Software-3.0
 
@@ -15,23 +14,10 @@ const pluginVersion = JSON.parse(
     ),
 ).version;
 
-const icons = [
-    {
-        src:
-            "data:image/svg+xml;base64," +
-            readFileSync(
-                new URL("../icon.svg", import.meta.url),
-            ).toString("base64"),
-        mimeType: "image/svg+xml",
-        sizes: ["any"],
-    },
-];
-
 const tools = [
     {
         name: "check_slint",
         title: "Check Slint",
-        icons,
         description:
             "Compile Slint source and render its initial frame with the MCP Wasm interpreter. " +
             "Inspect all diagnostics and the returned PNG. " +
@@ -155,7 +141,7 @@ const handlers = {
     initialize: (params) => ({
         protocolVersion: params?.protocolVersion ?? "2025-06-18",
         capabilities: { tools: {} },
-        serverInfo: { name: "slint-preview", version: pluginVersion, icons },
+        serverInfo: { name: "slint-preview", version: pluginVersion },
     }),
     ping: () => ({}),
     "tools/list": () => ({ tools }),
