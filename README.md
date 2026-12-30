@@ -1,7 +1,7 @@
 # Slint AI plugins
 
 Official Slint plugin and skills for AI coding agents — build, debug, and
-review [Slint](https://slint.dev) GUI applications with Claude Code, Cursor,
+review [Slint](https://slint.dev) GUI applications with Claude Code, Grok Build,
 Codex, and more.
 
 > [!IMPORTANT]
